@@ -2,26 +2,169 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Defined explicitly (not only in the Tailwind config) because it is referenced
+   from raw CSS rules below; Tailwind only emits keyframes for *used* utilities. */
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --background: #eaf6ff;
+  --foreground: #0b1f3a;
+}
+
+.dark {
+  --background: #060d1a;
+  --foreground: #eaf6ff;
+}
+
+@layer base {
+  * {
+    @apply border-navy/10;
+  }
+
+  .dark * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    @apply font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: #0b1f3a;
+  }
+  .dark ::selection {
+    color: #eaf6ff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eaf6ff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a9d8ff, #4faaff);
+    border-radius: 9999px;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: #060d1a;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1e3a5f, #22d3ee);
+  }
+}
+
+@layer components {
+  /* Glassmorphism primitives */
+  .glass {
+    @apply border border-white/50 bg-white/40 backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/60 bg-white/60 backdrop-blur-2xl;
+  }
+  .glass-card {
+    @apply rounded-3xl border border-white/50 bg-white/40 shadow-glass backdrop-blur-xl;
+  }
+  .dark .glass {
+    @apply border-white/10 bg-white/[0.06];
+  }
+  .dark .glass-strong {
+    @apply border-white/15 bg-white/[0.08];
+  }
+  .dark .glass-card {
+    @apply border-white/10 bg-white/[0.06];
+  }
+
+  /* Gradient brand text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-navy via-sky-500 to-accent bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-6 py-24 md:px-10 lg:py-32;
+  }
+
+  /* Hero Swiper: stagger-animate the active slide's content */
+  .hero-swiper .hero-anim {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  .hero-swiper .swiper-slide-active .hero-anim {
+    animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Testimonials: scale + blur + fade the non-active cards */
+  .testi-swiper {
+    overflow: visible !important;
+  }
+  .testi-swiper .swiper-slide {
+    height: auto;
+    transform: scale(0.84);
+    filter: blur(3px);
+    opacity: 0.45;
+    transition: transform 0.5s ease, filter 0.5s ease, opacity 0.5s ease;
+  }
+  .testi-swiper .swiper-slide-active {
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .perspective {
+    perspective: 1000px;
+  }
+  /* Pause marquee on hover */
+  .marquee-paused:hover * {
+    animation-play-state: paused;
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

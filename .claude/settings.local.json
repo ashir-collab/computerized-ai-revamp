@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp *)",
+      "PowerShell($c = \\(Get-Command claude -ErrorAction SilentlyContinue\\); if\\($c\\){ \"claude -> $\\($c.Source\\)\" } else { \"claude not found on PATH\" })",
+      "Read(//c/Users/muham/**)",
+      "Bash(cp .claude.json .claude.json.bak)",
+      "Bash(node -e ' *)",
+      "PowerShell(npm view \"@21st-dev/magic@latest\" version 2>$null)"
+    ]
+  }
+}

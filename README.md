@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Computerized.ai — Premium 3D Single-Page Website
+
+A premium, bright, AI-agency landing site built with Next.js 14 (App Router),
+TypeScript, Tailwind, GSAP + ScrollTrigger, Framer Motion, Lenis, Three.js /
+React Three Fiber, and SwiperJS.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    layout.tsx           # fonts (Inter/Sora), metadata, Lenis provider
+    page.tsx             # composes all sections inside <PageShell>
+    opengraph-image.tsx  # dynamic OG image (edge runtime)
+    globals.css          # theme tokens, glass/utility classes, keyframes
+  components/
+    layout/              # Navbar, Footer, Loader, PageShell
+    sections/            # one file per page section (Hero…Contact)
+    3d/                  # Globe, GlobeScene, Dumbbell, DumbbellScene (R3F)
+    ui/                  # Button, Logo, Counter, ParticleNetwork
+    providers/           # SmoothScroll (Lenis+GSAP), LoadingProvider
+  hooks/                 # useActiveSection, useScrolled
+  lib/                   # constants (all content), animations, scroll, 3D state
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Key mechanics
+- **Loader → Hero**: `LoadingProvider` gates dismissal on the globe's first
+  frame (`markGlobeReady`) with a 4.2s fallback; cinematic fade into the hero.
+- **Globe scroll transition**: one fixed full-screen R3F canvas. The globe
+  *mesh* moves/scales in 3D (driven by a ScrollTrigger over `#clients`), so the
+  DOM never reflows. It enters → settles centered → drifts off with the section.
+- **Services**: a pinned ScrollTrigger reveals 5 services sequentially.
+- **Products**: a local R3F canvas with a procedural dumbbell whose Y-rotation
+  and downward travel are tied to scroll progress.
+- **Accessibility**: `prefers-reduced-motion` is respected globally via
+  `MotionConfig reducedMotion="user"`, per-component guards, disabled Lenis, and
+  CSS fallbacks. All R3F canvases are lazy-loaded (`next/dynamic`, `ssr:false`).
 
-## Learn More
+## Placeholders to replace before launch
 
-To learn more about Next.js, take a look at the following resources:
+All content lives in [`src/lib/constants.ts`](src/lib/constants.ts):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Client logos** — `CLIENTS` (Client 1–12) → real logos/SVGs.
+- **Founder** — `FOUNDERS` name/title/bio; founder video src in
+  [`FoundersSection.tsx`](src/components/sections/FoundersSection.tsx) (`VIDEO_SRC`).
+- **Products** — `PRODUCTS`; future products (`chip`, `dna`) have placeholder
+  3D-object slots ready for their own R3F components.
+- **Testimonials** — `TESTIMONIALS` (6 placeholder reviews + avatar initials).
+- **Socials / email** — `SOCIALS`, `SITE.email`.
+- **Contact form** — `handleSubmit` in
+  [`ContactSection.tsx`](src/components/sections/ContactSection.tsx) is a stub;
+  wire it to your backend / form service.
+- **Domain** — `SITE.url` for correct OG/metadata.
