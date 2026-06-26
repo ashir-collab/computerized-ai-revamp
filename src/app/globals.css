@@ -117,13 +117,21 @@
     @apply px-6 py-24 md:px-10 lg:py-32;
   }
 
-  /* Hero Swiper: stagger-animate the active slide's content */
+  /* Hero Swiper: crossfade slides + stagger-animate the active slide's content */
+  .hero-swiper .swiper-slide {
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hero-swiper .swiper-slide-active {
+    opacity: 1;
+  }
   .hero-swiper .hero-anim {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(22px);
+    will-change: opacity, transform;
   }
   .hero-swiper .swiper-slide-active .hero-anim {
-    animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* Testimonials: scale + blur + fade the non-active cards */

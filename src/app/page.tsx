@@ -16,7 +16,7 @@ export default function Home() {
       <ClientsSection />
       <ServicesSection />
       <ProductsSection />
-      <FoundersSection />
+      {/* <FoundersSection /> */}
       <AboutSection />
       <TestimonialsSection />
       <ContactSection />

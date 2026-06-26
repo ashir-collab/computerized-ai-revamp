@@ -18,7 +18,7 @@ function Stars({ count }: { count: number }) {
           size={16}
           className={
             i < count
-              ? "fill-accent text-accent"
+              ? "fill-yellow-600 text-yellow-600 dark:fill-yellow-500 dark:text-yellow-500"
               : "fill-navy/10 text-navy/10 dark:fill-white/15 dark:text-white/15"
           }
         />
@@ -27,7 +27,20 @@ function Stars({ count }: { count: number }) {
   );
 }
 
-function Avatar({ name }: { name: string }) {
+function Avatar({ name, image }: { name: string; image?: string }) {
+  if (image) {
+    return (
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/60 bg-white p-1.5 shadow-sm dark:border-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image}
+          alt={name}
+          className="h-full w-full object-contain"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
   const initials = name
     .split(" ")
     .map((n) => n[0])
@@ -101,22 +114,34 @@ export default function TestimonialsSection() {
           {TESTIMONIALS.map((t) => (
             <SwiperSlide key={t.name}>
               <div className="relative mx-auto max-w-2xl rounded-3xl border border-white/60 bg-white/50 p-8 shadow-glass-lg backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06] sm:p-10">
-                <Quote className="mb-5 text-accent/60" size={36} />
-                <p className="text-lg leading-relaxed text-navy-light dark:text-sky-100 sm:text-xl">
-                  “{t.review}”
-                </p>
-                <div className="mt-7 flex items-center gap-4">
-                  <Avatar name={t.name} />
+                <div className="flex items-center gap-4">
+                  <Avatar name={t.name} image={t.image} />
                   <div className="text-left">
                     <p className="font-display font-bold text-navy dark:text-sky-50">{t.name}</p>
-                    <p className="text-sm text-navy-muted dark:text-slate-400">
-                      {t.position}, {t.company}
-                    </p>
+                    {t.link ? (
+                      <a
+                        href={t.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-navy-muted transition-colors hover:text-accent dark:text-slate-400"
+                      >
+                        {t.position}, {t.company}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-navy-muted dark:text-slate-400">
+                        {t.position}, {t.company}
+                      </p>
+                    )}
                     <div className="mt-1.5">
-                      <Stars count={t.rating} />
+                      <Stars  count={t.rating} />
                     </div>
                   </div>
                 </div>
+                {/* <Quote className="mb-5 text-accent/60" size={36} /> */}
+                <p className=" mt-7 text-sm leading-relaxed text-navy-light dark:text-sky-100 sm:text-base">
+                  “{t.review}”
+                </p>
+                
               </div>
             </SwiperSlide>
           ))}

@@ -3,44 +3,46 @@
 import { useEffect, useState } from "react";
 
 /**
- * Tracks which section id is currently most in view using IntersectionObserver.
- * Returns the active section id.
+ * Tracks which section id is currently active using a fixed detection line
+ * near the top of the viewport. A section is active while its top has
+ * scrolled above the line and the next section's top has not yet reached it.
+ *
+ * This is robust to sections that are taller than the viewport, unlike an
+ * intersectionRatio comparison (where a tall section's visible fraction never
+ * outweighs a shorter one's).
  */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0] ?? "");
 
   useEffect(() => {
-    const visibility = new Map<string, number>();
+    const update = () => {
+      // Detection line ~30% down the viewport.
+      const line = window.innerHeight * 0.3;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visibility.set(entry.target.id, entry.intersectionRatio);
-        });
-        // Pick the most-visible section
-        let best = active;
-        let bestRatio = 0;
-        visibility.forEach((ratio, id) => {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            best = id;
-          }
-        });
-        if (bestRatio > 0) setActive(best);
-      },
-      {
-        // Sample multiple thresholds so the active state updates smoothly
-        threshold: [0.15, 0.35, 0.55, 0.75],
-        rootMargin: "-20% 0px -35% 0px",
+      let current = ids[0] ?? "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= line) current = id;
       }
-    );
 
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    els.forEach((el) => observer.observe(el));
+      // When scrolled to the very bottom, force the last section active —
+      // a short final section may never cross the detection line.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) current = ids[ids.length - 1] ?? current;
 
-    return () => observer.disconnect();
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ids.join(",")]);
 

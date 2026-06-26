@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Boxes } from "lucide-react";
 import { Counter } from "@/components/ui/Counter";
-import { STATS, CLIENTS } from "@/lib/constants";
+import { STATS, CLIENTS, type Client } from "@/lib/constants";
 import { fadeUp, VIEWPORT } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 // Desktop placement of each stat around the settled globe
 const STAT_POS = [
@@ -16,13 +16,23 @@ const STAT_POS = [
   "lg:absolute lg:left-[12%] lg:bottom-[22%]", // diagonal
 ];
 
-function LogoCard({ name }: { name: string }) {
+function LogoCard({ name, logo }: { name: string; logo: string }) {
   return (
-    <div className="group mx-3 flex h-20 w-44 shrink-0 items-center justify-center gap-2.5 rounded-2xl border border-white/50 bg-white/40 backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-white/70 hover:shadow-glow hover:brightness-110 dark:border-white/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-300 to-accent/70 text-navy">
-        <Boxes size={18} />
-      </span>
-      <span className="font-display text-sm font-semibold text-navy-light dark:text-sky-200">
+    <div
+      title={name}
+      className="group flex flex-shrink-0 items-center gap-3 rounded-xl border border-black/[0.06] bg-black/[0.02] px-4 py-2.5 backdrop-blur-sm transition-all duration-300 hover:border-black/[0.12] hover:bg-black/[0.04] dark:border-white/[0.07] dark:bg-white/[0.03] dark:hover:border-white/[0.14] dark:hover:bg-white/[0.06]"
+    >
+      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center">
+        <Image
+          src={logo}
+          alt={name}
+          height={32}
+          width={56}
+          loading="lazy"
+          className="max-h-8 w-auto max-w-[56px] object-contain opacity-60 grayscale transition-opacity duration-300 group-hover:opacity-90 group-hover:grayscale-0"
+        />
+      </div>
+      <span className="whitespace-nowrap text-sm font-medium leading-none text-navy-muted transition-colors duration-300 group-hover:text-navy dark:text-white/40 dark:group-hover:text-white/75">
         {name}
       </span>
     </div>
@@ -33,21 +43,21 @@ function Marquee({
   items,
   direction = "left",
 }: {
-  items: { id: number; name: string }[];
+  items: Client[];
   direction?: "left" | "right";
 }) {
   return (
     <div className="marquee-paused relative flex overflow-hidden py-2">
       <div
         className={cn(
-          "flex w-max will-change-transform",
+          "flex w-max items-center gap-3 will-change-transform",
           direction === "left"
             ? "animate-marquee-left"
             : "animate-marquee-right"
         )}
       >
         {[...items, ...items].map((c, i) => (
-          <LogoCard key={`${c.id}-${i}`} name={c.name} />
+          <LogoCard key={`${c.id}-${i}`} name={c.name} logo={c.logo} />
         ))}
       </div>
     </div>
@@ -55,8 +65,9 @@ function Marquee({
 }
 
 export default function ClientsSection() {
-  const row1 = CLIENTS.slice(0, 6);
-  const row2 = CLIENTS.slice(6, 12);
+  const mid = Math.ceil(CLIENTS.length / 2);
+  const row1 = CLIENTS.slice(0, mid);
+  const row2 = CLIENTS.slice(mid);
 
   return (
     <section id="clients" className="relative z-10">

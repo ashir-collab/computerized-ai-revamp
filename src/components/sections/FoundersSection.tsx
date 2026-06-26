@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
-import { FOUNDERS } from "@/lib/constants";
 import { fadeLeft, fadeRight, staggerContainer, VIEWPORT } from "@/lib/animations";
 
 // Swap with your own founder reel. Kept as a constant for easy replacement.
@@ -41,45 +40,7 @@ export default function FoundersSection() {
         <div className="absolute right-1/4 top-10 h-80 w-80 animate-gradient-drift rounded-full bg-[radial-gradient(circle,rgba(169,216,255,0.4),transparent_70%)] blur-3xl" />
       </div>
 
-      <div className="container relative grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-        {/* Left — founder intro */}
-        <motion.div
-          variants={staggerContainer(0.12)}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span
-            variants={fadeLeft}
-            className="text-sm font-semibold uppercase tracking-[0.2em] text-accent"
-          >
-            Meet the Founder
-          </motion.span>
-          <motion.h2
-            variants={fadeLeft}
-            className="mt-3 font-display text-4xl font-bold text-navy dark:text-sky-50 sm:text-5xl"
-          >
-            {FOUNDERS.name}
-          </motion.h2>
-          <motion.p
-            variants={fadeLeft}
-            className="mt-2 text-lg font-medium text-navy-light dark:text-sky-200"
-          >
-            {FOUNDERS.title}
-          </motion.p>
-          <motion.p
-            variants={fadeLeft}
-            className="mt-6 max-w-lg text-lg leading-relaxed text-navy-muted dark:text-slate-400"
-          >
-            {FOUNDERS.vision}
-          </motion.p>
-          <motion.p
-            variants={fadeLeft}
-            className="mt-4 max-w-lg leading-relaxed text-navy-muted dark:text-slate-400"
-          >
-            {FOUNDERS.bio}
-          </motion.p>
-        </motion.div>
+      
 
         {/* Right — video in premium glass container */}
         <motion.div
@@ -122,7 +83,6 @@ export default function FoundersSection() {
             </div>
           </div>
         </motion.div>
-      </div>
     </section>
   );
 }

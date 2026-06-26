@@ -48,7 +48,7 @@ export default function ServicesSection() {
   if (reduced) {
     return (
       <section id="services" className="relative z-10 bg-white dark:bg-ink-800 section-padding">
-        <div className="container">
+        <div className="container pt-3">
           <SectionHeading />
         </div>
         <div className="container mt-16 space-y-16">
@@ -62,6 +62,14 @@ export default function ServicesSection() {
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-lg text-navy-muted dark:text-slate-400">{s.description}</p>
+                <ul className="mt-4 grid max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
+                  {s.features.map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-sm text-navy-muted dark:text-slate-400">
+                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
@@ -122,9 +130,20 @@ export default function ServicesSection() {
                   <h3 className="mt-3 font-display text-4xl font-bold text-navy dark:text-sky-50 sm:text-5xl lg:text-6xl">
                     {SERVICES[active].title}
                   </h3>
-                  <p className="mt-5 max-w-md text-lg leading-relaxed text-navy-muted dark:text-slate-400">
+                  <p className="mt-5 max-w-md text-base leading-relaxed text-navy-muted dark:text-slate-400">
                     {SERVICES[active].description}
                   </p>
+                  <ul className="mt-6 flex w-full gap-2.5 ">
+                    {SERVICES[active].features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-center gap-2.5 text-sm text-navy-muted dark:text-slate-400"
+                      >
+                        <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-sky-400 to-accent" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                 </motion.div>
               </AnimatePresence>
             </div>

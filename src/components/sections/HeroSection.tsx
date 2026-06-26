@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import "swiper/css";
+import "swiper/css/effect-fade";
 import { Button } from "@/components/ui/Button";
 import { HERO_SLIDES } from "@/lib/constants";
 import { scrollToSection } from "@/lib/scroll";
@@ -28,11 +29,13 @@ export default function HeroSection() {
         {/* Left — Swiper slider */}
         <div className="max-w-xl">
           <Swiper
-            modules={[Autoplay]}
+            modules={[Autoplay, EffectFade]}
             className="hero-swiper"
-            autoplay={{ delay: 2500, disableOnInteraction: false }}
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            autoplay={{ delay: 4500, disableOnInteraction: false }}
             loop
-            speed={700}
+            speed={900}
             onSwiper={(s) => (swiperRef.current = s)}
             allowTouchMove
           >
@@ -55,7 +58,7 @@ export default function HeroSection() {
                   </h1>
 
                   <p
-                    className="hero-anim mt-5 max-w-md text-base leading-relaxed text-navy-muted dark:text-slate-400 sm:text-lg"
+                    className="hero-anim mt-5 max-w-md text-sm leading-relaxed text-navy-muted dark:text-slate-400 sm:text-base"
                     style={{ animationDelay: "0.2s" }}
                   >
                     {slide.description}

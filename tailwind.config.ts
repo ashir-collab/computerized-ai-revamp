@@ -104,8 +104,8 @@ const config: Config = {
       },
       animation: {
         "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
-        "marquee-left": "marquee-left 40s linear infinite",
-        "marquee-right": "marquee-right 40s linear infinite",
+        "marquee-left": "marquee-left 70s linear infinite",
+        "marquee-right": "marquee-right 70s linear infinite",
         float: "float 6s ease-in-out infinite",
         shimmer: "shimmer 2.5s infinite",
         "pulse-glow": "pulse-glow 5s ease-in-out infinite",

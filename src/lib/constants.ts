@@ -16,7 +16,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Clients", id: "clients" },
   { label: "Services", id: "services" },
   { label: "Products", id: "products" },
-  { label: "Founders", id: "founders" },
+  // { label: "Founders", id: "founders" },
   { label: "About", id: "about" },
   { label: "Reviews", id: "reviews" },
   { label: "Contact", id: "contact" },
@@ -54,56 +54,134 @@ export const HERO_SLIDES = [
 ] as const;
 
 export const STATS = [
-  { value: 150, suffix: "+", label: "Companies Worked With" },
+  { value: 35, suffix: "+", label: "Companies Worked With" },
   { value: 300, suffix: "+", label: "Projects Delivered" },
   { value: 50, suffix: "+", label: "AI Solutions Built" },
   { value: 5, suffix: "+", label: "Years of Experience" },
-  { value: 20, suffix: "+", label: "Countries Served" },
+  { value: 4, suffix: "+", label: "Countinents Served" },
 ] as const;
 
-export const CLIENTS = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  name: `Client ${i + 1}`,
-}));
+export type Client = { id: number; name: string; logo: string };
+
+// Real partner / company logos (assets in /public/logos)
+export const CLIENTS: Client[] = [
+  { name: "Vodafone Ziggo", logo: "/logos/vodafone-ziggo.png" },
+  { name: "BNP Paribas", logo: "/logos/bnp.png" },
+  { name: "Hermes", logo: "/logos/hermes.jpg" },
+  { name: "Pandora Media", logo: "/logos/pandora.jpg" },
+  { name: "The Boeing Company", logo: "/logos/boeing.png" },
+  { name: "Lockheed Martin", logo: "/logos/lockheed-martin.jpg" },
+  { name: "RIB Software", logo: "/logos/rib.png" },
+  { name: "SFR", logo: "/logos/sfr-1.svg" },
+  { name: "QuickBase", logo: "/logos/quickbase.png" },
+  { name: "OCLC", logo: "/logos/oclc.svg" },
+  { name: "Arlo Technologies", logo: "/logos/arlo.png" },
+  { name: "Cleveland Clinic", logo: "/logos/cleveland-clinic.png" },
+  { name: "Thungela Operations", logo: "/logos/thungela.png" },
+  { name: "PricewaterhouseCoopers", logo: "/logos/pwc.png" },
+  { name: "MSFT Xbox", logo: "/logos/xbox.svg" },
+  { name: "Novartis", logo: "/logos/novartis.jpg" },
+  { name: "Cresset Capital", logo: "/logos/cresset.png" },
+  { name: "Libro Credit Union", logo: "/logos/libro.png" },
+  { name: "Optum", logo: "/logos/optum.png" },
+  { name: "VeriSign", logo: "/logos/verisign.jpg" },
+  { name: "3 Rivers Federal Credit Union", logo: "/logos/3-rivers.jpg" },
+  { name: "DPS Holdings", logo: "/logos/dps-holdings.jpg" },
+  { name: "Alcoa Corporation", logo: "/logos/alcoa.jpg" },
+  { name: "Genband", logo: "/logos/genband.png" },
+  { name: "Quest Diagnostics", logo: "/logos/quest.jpg" },
+  { name: "Sirius XM", logo: "/logos/siriusxm.jpeg" },
+  { name: "Ironclad", logo: "/logos/ironclad.png" },
+  { name: "SSEN", logo: "/logos/ssen.png" },
+  { name: "Carnival plc", logo: "/logos/carnival.png" },
+  { name: "Dynatrace", logo: "/logos/dynatrace.png" },
+  { name: "Prestige Brands", logo: "/logos/prestige.png" },
+  { name: "Viessmann", logo: "/logos/viessmann.png" },
+  { name: "FICO", logo: "/logos/fico.png" },
+  { name: "Pure Storage", logo: "/logos/pure.png" },
+  { name: "Viking River Cruises", logo: "/logos/viking-river-cruises.png" },
+].map((c, i) => ({ id: i + 1, ...c }));
 
 export const SERVICES = [
   {
     num: "01",
-    title: "AI Development",
+    title: "Process Automation",
     description:
-      "Bespoke machine-learning systems and AI products built end-to-end for your domain.",
+      "Automate repetitive tasks to save time and scale operations.",
+    features: [
+      "End-to-end automation",
+      "Custom AI workflows",
+      "Task orchestration",
+      "Error reduction",
+    ],
   },
   {
     num: "02",
-    title: "Business Automation",
+    title: "Smart Chat Assistants",
     description:
-      "Streamline operations with intelligent pipelines that eliminate manual, repetitive work.",
+      "24/7 chatbots that guide, support, and convert users.",
+    features: [
+      "Conversational design",
+      "Live chat fallback",
+      "Multi-language support",
+      "User analytics",
+    ],
   },
   {
     num: "03",
-    title: "AI Agents",
+    title: "Enterprise AI Consulting",
     description:
-      "Autonomous, tool-using agents that plan and execute complex multi-step tasks.",
+      "Plan, adopt, and scale AI with expert guidance and strategy.",
+    features: [
+      "AI roadmap creation",
+      "Tech stack guidance",
+      "Use case discovery",
+      "ROI forecasting",
+    ],
   },
-  {
-    num: "04",
-    title: "Computer Vision",
-    description:
-      "Detection, recognition, and visual intelligence for real-world imagery and video.",
-  },
-  {
-    num: "05",
-    title: "Generative AI",
-    description:
-      "Text, image, and multimodal generation tailored and fine-tuned to your brand.",
-  },
+  // {
+  //   num: "04",
+  //   title: "Predictive Insights",
+  //   description:
+  //     "Forecast trends and make smarter decisions with your data.",
+  //   features: [
+  //     "Data forecasting models",
+  //     "Behavioral insights",
+  //     "Churn & risk analysis",
+  //     "Automated reporting",
+  //   ],
+  // },
+  // {
+  //   num: "05",
+  //   title: "Vision AI",
+  //   description:
+  //     "Detect, classify, and process images and video at scale.",
+  //   features: [
+  //     "Object & face detection",
+  //     "Image tagging",
+  //     "Live video analysis",
+  //     "Edge/cloud deployment",
+  //   ],
+  // },
+  // {
+  //   num: "06",
+  //   title: "Language Intelligence",
+  //   description:
+  //     "Understand and generate human language with precision.",
+  //   features: [
+  //     "Text summarization",
+  //     "Sentiment detection",
+  //     "Smart translation",
+  //     "Content extraction",
+  //   ],
+  // },
 ] as const;
 
 export const PRODUCTS = [
   {
-    id: "gym",
-    name: "GymFlow",
-    tagline: "AI-Powered Gym Management",
+    id: "fitlab",
+    name: "FitLab",
+    tagline: "AI-Powered Fitness",
     description:
       "An all-in-one platform that automates memberships, scheduling, and member engagement with intelligent insights.",
     features: [
@@ -113,113 +191,110 @@ export const PRODUCTS = [
       "Predictive churn & retention analytics",
       "Trainer and equipment scheduling",
     ],
-    model: "dumbbell",
-  },
-  // Placeholder future products with their own 3D objects
-  {
-    id: "chip",
-    name: "EdgeCore",
-    tagline: "On-Device AI Inference",
-    description: "Coming soon.",
-    features: [],
-    model: "chip",
+    url: "https://fitlab.computerized.ai/",
+    // 3D dumbbell scene rendered as the visual
+    visual: "iframe",
+    iframeUrl: "https://fitlab.computerized.ai/",
   },
   {
-    id: "dna",
-    name: "GenomeIQ",
-    tagline: "AI for Bioinformatics",
-    description: "Coming soon.",
-    features: [],
-    model: "dna",
+    id: "therapistreet",
+    name: "Therapistreet",
+    tagline: "Workspace for Therapists",
+    description:
+      "A secure, all-in-one workspace that gives therapists full control of their practice, branding, and growth — with no vendor lock-in.",
+    features: [
+      "Secure all-in-one workspace",
+      "Full branding control",
+      "Practice growth tools",
+      "Community support",
+      "No vendor lock-in",
+    ],
+    url: "https://www.therapistreet.com/",
+    // Live site preview rendered in a browser frame
+    visual: "iframe",
+    iframeUrl: "https://www.therapistreet.com/",
   },
 ] as const;
 
-export const FOUNDERS = {
-  name: "Muhammad Talha",
-  title: "Founder & CEO, Computerized.ai",
-  vision:
-    "We believe artificial intelligence should be accessible, practical, and transformative for every business. Our mission is to turn ambitious ideas into production-grade AI that delivers measurable impact.",
-  bio: "A software engineer and AI builder with a passion for crafting elegant, intelligent systems that solve real problems at scale.",
-};
+// export const FOUNDERS = {
+//   name: "Muhammad Talha",
+//   title: "Founder & CEO, Computerized.ai",
+//   vision:
+//     "We believe artificial intelligence should be accessible, practical, and transformative for every business. Our mission is to turn ambitious ideas into production-grade AI that delivers measurable impact.",
+//   bio: "A software engineer and AI builder with a passion for crafting elegant, intelligent systems that solve real problems at scale.",
+// };
 
-export const ABOUT_BLOCKS = [
-  {
-    kicker: "Our Story",
-    title: "Built by engineers, driven by curiosity",
-    body: "Founded to close the gap between cutting-edge AI research and real business value, Computerized.ai has grown into a trusted partner for companies worldwide.",
-  },
-  {
-    kicker: "Our Mission",
-    title: "Make advanced AI practical for everyone",
-    body: "We translate the frontier of machine intelligence into reliable software that teams can actually use, ship, and scale with confidence.",
-  },
-  {
-    kicker: "Our Vision",
-    title: "A future where every business runs smarter",
-    body: "We imagine a world where intelligent automation frees people to focus on creativity, strategy, and the work that truly matters.",
-  },
-  {
-    kicker: "Our Expertise",
-    title: "Deep technical craft across the AI stack",
-    body: "From LLMs and agents to computer vision and MLOps, our team brings hard-won expertise to every layer of modern AI systems.",
-  },
-  {
-    kicker: "Our Growth",
-    title: "Scaling impact across the globe",
-    body: "300+ projects delivered across 20+ countries — and we are just getting started on the next chapter of intelligent software.",
-  },
-] as const;
+// export const ABOUT_BLOCKS = [
+//   {
+//     kicker: "Our Story",
+//     title: "Built by engineers, driven by curiosity",
+//     body: "Founded to close the gap between cutting-edge AI research and real business value, Computerized.ai has grown into a trusted partner for companies worldwide.",
+//   },
+//   {
+//     kicker: "Our Mission",
+//     title: "Make advanced AI practical for everyone",
+//     body: "We translate the frontier of machine intelligence into reliable software that teams can actually use, ship, and scale with confidence.",
+//   },
+//   {
+//     kicker: "Our Vision",
+//     title: "A future where every business runs smarter",
+//     body: "We imagine a world where intelligent automation frees people to focus on creativity, strategy, and the work that truly matters.",
+//   },
+//   {
+//     kicker: "Our Expertise",
+//     title: "Deep technical craft across the AI stack",
+//     body: "From LLMs and agents to computer vision and MLOps, our team brings hard-won expertise to every layer of modern AI systems.",
+//   },
+//   {
+//     kicker: "Our Growth",
+//     title: "Scaling impact across the globe",
+//     body: "300+ projects delivered across 20+ countries — and we are just getting started on the next chapter of intelligent software.",
+//   },
+// ] as const;
 
+// Real client testimonials (logos/photos in /public/clients)
 export const TESTIMONIALS = [
   {
-    name: "Sarah Mitchell",
-    position: "CTO",
-    company: "Nexus Retail",
+    name: "Mo Chaudhry",
+    position: "Director",
+    company: "Locum Ltd",
     rating: 5,
+    image: "/clients/locumkit.png",
+    link: "https://www.locumkit.com/",
     review:
-      "Computerized.ai delivered an AI recommendation engine that lifted our conversion by 34%. Their craft and communication were exceptional throughout.",
+      "Honestly, I wasn't sure what to expect at first, but the Computerized AI team has been fantastic. They're easy to work with, super patient, and really know their stuff. I can already see the difference in how I manage things day to day. It feels good knowing I've got the right people backing me.",
   },
   {
-    name: "David Chen",
-    position: "Head of Operations",
-    company: "LogiPro",
-    rating: 5,
-    review:
-      "They automated our entire fulfillment workflow. What took our team 40 hours a week now runs autonomously. Game-changing partnership.",
-  },
-  {
-    name: "Aisha Khan",
-    position: "Founder",
-    company: "MediSync",
-    rating: 5,
-    review:
-      "The AI agents they built integrate flawlessly with our systems. Reliable, fast, and genuinely intelligent. Couldn't recommend them more.",
-  },
-  {
-    name: "Marcus Reed",
-    position: "VP Engineering",
-    company: "FinEdge",
-    rating: 5,
-    review:
-      "From discovery to deployment, the experience felt like working with a true product team. The quality bar is incredibly high.",
-  },
-  {
-    name: "Elena Petrova",
-    position: "Product Director",
-    company: "VisionWorks",
-    rating: 5,
-    review:
-      "Their computer-vision model exceeded our accuracy targets on the first iteration. Deep expertise paired with a premium delivery experience.",
-  },
-  {
-    name: "James Okafor",
+    name: "Marcus Johnson",
     position: "CEO",
-    company: "Brightline",
+    company: "Job Sure Pathways",
     rating: 5,
+    image: "/clients/jobsurepathways.png",
+    link: "https://www.jobsurepathways.com/",
     review:
-      "Computerized.ai is the rare agency that combines world-class engineering with beautiful design. They elevated our entire product.",
+      "Computerized AI came in and got things moving right away. From the start, they've handled every part of the process with care and attention to detail. I felt supported throughout, and it's been amazing to see real progress in such a short time.",
   },
-] as const;
+  {
+    name: "Arham Abtahi",
+    position: "Lead Counsellor",
+    company: "Abtahi Counselling",
+    rating: 5,
+    image: "/clients/abtahiCouncelling.png",
+    link: "https://www.abtahicounselling.co.uk/",
+    review:
+      "The Computerized AI team has been wonderful. They are very efficient, flexible and patient with all the issues I was experiencing. I feel like I am in safe hands and can already see the results for the services I'm taking from them. It has transformed my practice and workflow. Thank you so much for the brilliant services.",
+  },
+  {
+    name: "Sarmad",
+    position: "Co-Owner",
+    company: "Fitrow",
+    rating: 5,
+    image: "/clients/fitrow.png",
+    link: "https://fitlab.computerized.ai/",
+    review:
+      "Before working with Computerized AI, I was constantly juggling tools that didn't quite fit and wasting time trying to make things work. They stepped in, listened to what I actually needed, and built out something that finally makes sense. It made the whole experience feel easy and straightforward, which I really appreciated.",
+  },
+];
 
 export const SOCIALS = [
   { label: "Twitter / X", href: "https://x.com" },

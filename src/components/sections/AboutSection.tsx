@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ABOUT_BLOCKS } from "@/lib/constants";
 import { fadeLeft, fadeRight, fadeUp, VIEWPORT } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import { useEffect, useRef } from "react";
 
 /** Abstract animated SVG visual; varies palette/shape by index. */
 function AbstractVisual({ index }: { index: number }) {
@@ -46,7 +46,13 @@ function AbstractVisual({ index }: { index: number }) {
           ))}
         </g>
         {/* core */}
-        <circle cx="100" cy="100" r="20" fill={`url(#ab-${index})`} opacity="0.9" />
+        <circle
+          cx="100"
+          cy="100"
+          r="20"
+          fill={`url(#ab-${index})`}
+          opacity="0.9"
+        />
         {/* orbiting dots */}
         {[0, 120, 240].map((deg, i) => {
           const rad = (deg * Math.PI) / 180;
@@ -70,6 +76,34 @@ function AbstractVisual({ index }: { index: number }) {
 }
 
 export default function AboutSection() {
+  // A <video> tag can't play a YouTube page — embed it via the iframe API.
+  const YT_ID = "FgQXJ5MfEqk";
+
+    const EMBED_SRC =
+    `https://www.youtube.com/embed/${YT_ID}` +
+    `?enablejsapi=1&mute=1&loop=1&playlist=${YT_ID}` +
+    `&controls=1&rel=0&playsinline=1`;
+
+    
+
+  const videoRef = useRef<HTMLIFrameElement>(null);
+
+  // Autoplay (muted) when the video enters the viewport; pause when it leaves.
+  useEffect(() => {
+    const iframe = videoRef.current;
+    if (!iframe) return;
+    const command = (func: string) =>
+      iframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func, args: [] }),
+        "*",
+      );
+    const observer = new IntersectionObserver(
+      ([entry]) => command(entry.isIntersecting ? "playVideo" : "pauseVideo"),
+      { threshold: 0.4 },
+    );
+    observer.observe(iframe);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section
       id="about"
@@ -88,54 +122,47 @@ export default function AboutSection() {
         viewport={VIEWPORT}
         className="container relative text-center"
       >
-        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+        {/* <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
           About Us
-        </span>
-        <h2 className="mt-3 font-display text-3xl font-bold text-navy dark:text-sky-50 sm:text-4xl">
-          The story behind Computerized.ai
+        </span> */}
+        <h2 className="mt-3 font-display uppercase text-3xl font-bold text-accent  sm:text-4xl">
+        About Us
         </h2>
       </motion.div>
 
-      <div className="container relative mt-20 space-y-24 lg:space-y-32">
-        {ABOUT_BLOCKS.map((block, i) => {
-          const flipped = i % 2 === 1;
-          return (
-            <div
-              key={block.title}
-              className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16"
-            >
-              {/* Text */}
-              <motion.div
-                variants={flipped ? fadeRight : fadeLeft}
-                initial="hidden"
-                whileInView="show"
-                viewport={VIEWPORT}
-                className={cn(flipped && "lg:order-2")}
-              >
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-                  {block.kicker}
-                </span>
-                <h3 className="mt-3 font-display text-3xl font-bold text-navy dark:text-sky-50 sm:text-4xl">
-                  {block.title}
-                </h3>
-                <p className="mt-4 max-w-md text-lg leading-relaxed text-navy-muted dark:text-slate-400">
-                  {block.body}
-                </p>
-              </motion.div>
+      <div className="container relative mt-20 space-y-24 lg:space-y-32 w-11/12 mx-auto">
+        <motion.div
+          variants={fadeRight}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT}
+          className="relative"
+        >
+          {/* floating decorative orbs */}
+          <div className="pointer-events-none absolute -left-6 -top-6 h-16 w-16 animate-float rounded-full bg-gradient-to-br from-sky-300 to-accent/70 opacity-70 blur-[1px]" />
+          <div className="pointer-events-none absolute -bottom-8 -right-4 h-24 w-24 animate-float rounded-full bg-gradient-to-br from-accent/50 to-sky-400/60 opacity-60 blur-[2px] [animation-delay:-3s]" />
+          <div className="pointer-events-none absolute -right-10 top-1/3 h-10 w-10 animate-float rounded-full bg-sky-200 opacity-70 [animation-delay:-1.5s]" />
 
-              {/* Visual */}
-              <motion.div
-                variants={flipped ? fadeLeft : fadeRight}
-                initial="hidden"
-                whileInView="show"
-                viewport={VIEWPORT}
-                className={cn(flipped && "lg:order-1")}
-              >
-                <AbstractVisual index={i} />
-              </motion.div>
+          {/* glow ring */}
+          <div className="pointer-events-none absolute -inset-4 animate-pulse-glow rounded-[2.5rem] bg-[radial-gradient(circle,rgba(34,211,238,0.25),transparent_70%)] blur-2xl" />
+
+          <div className="group relative overflow-hidden rounded-3xl border border-white/60 bg-white/30 p-2 shadow-glass-lg backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="relative overflow-hidden rounded-[1.4rem]">
+              <iframe
+                ref={videoRef}
+                src={EMBED_SRC}
+                className="aspect-video w-full"
+                title="About Computerized.ai"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                style={{
+                  background:
+                    "linear-gradient(135deg,#A9D8FF 0%,#EAF6FF 50%,#22D3EE 100%)",
+                }}
+              />
             </div>
-          );
-        })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
