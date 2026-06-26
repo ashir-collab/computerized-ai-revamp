@@ -91,7 +91,7 @@ function ProductBlock({ product, index }: { product: Product; index: number }) {
         </motion.h3>
         <motion.p
           variants={fadeRight}
-          className="mt-4 max-w-md text-navy-muted dark:text-slate-400"
+          className="mt-4 text-base max-w-md text-navy-muted dark:text-slate-400"
         >
           {product.description}
         </motion.p>
